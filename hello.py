@@ -1,0 +1,2 @@
+a="conquer"
+print(a)
