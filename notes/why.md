@@ -6,10 +6,9 @@ Why build it from scratch instead of just using the tools?
 
 
 What will I have by Feb 7?
-    A public repo that people can download and run to see how it works
-    4 things built from scratch: micrograd, makemore, a tiny GPT and a Vision Transformer
-    A blog post about what broke along the way
-
+    - A public repo that people can download and run to see how it works
+    - 4 things built from scratch: micrograd, makemore, a tiny GPT and a Vision Transformer
+    - A blog post about what broke along the way
 
 What's my goal for Dec 1, 2027?
     Hopefully, by December 1, 2027, I will have gained real research experience in a lab and published one or two papers.
