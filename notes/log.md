@@ -29,15 +29,19 @@
 ## Day 2 (done Mon Dec 21)
 
 **Built**
-- Estimated the derivative of \(f(x) = 3x^2 - 4x + 5\) numerically (\(h = 0.000001\)) at \(x = 3\), \(2/3\), and \(-3\) in Python. Computed partial derivatives for \(d = a \cdot b + c\) by nudging \(a\), \(b\), and \(c\) one at a time while holding the others constant. Started micrograd/value.py: built the Value class supporting .data, __repr__, + (__add__), and * (__mul__), plus got a head start on Day 3 by adding _prev and _op.- 
+- Estimated the derivative of f(x) = 3x^2 - 4x + 5 numerically (h = 0.000001) at x = 3, 2/3 and -3.
+- Found the slopes of d = a*b + c by nudging a, b and c one at a time while holding the others still.
+- Started micrograd/value.py: the Value class with data, __repr__, + and *. Got a head start on Day 3 by adding _prev and _op.
 
 **Broke**
-- i was stuck if nudging \(a\), \(b\), and \(c\) was meant to push \(d\) toward zero right away, and why d._prev only showed two items instead of all three inputs. realized we are only measuring sensitivity right now
+- I thought nudging a, b and c was supposed to push d toward zero right away, and I didn't get why d._prev showed only two items instead of all three inputs. Realized we're only measuring sensitivity for now.
+- After deleting my a, b, c Value lines, d printed 4.000000999 instead of Value(data=4.0). The notebook was using old plain numbers left over from Part 2. Fix: Restart and Run All.
 
 **Learned**
-- _prev tracks the immediate parent nodes of an expression (e.g., {-6.0, 10.0}), and _op records the final operation that combined them ('+'). Python translates a * b + c under the hood into (a.__mul__(b)).__add__(c)
+- _prev holds the two Values that were combined to make this one (e.g. -6.0 and 10.0), and _op is the operation that combined them ('+').
+- Python turns a * b + c into (a.__mul__(b)).__add__(c) under the hood.
 
 **Tomorrow's first task**
-- _prev tracks the immediate parent nodes of an expression (e.g., {-6.0, 10.0}), and _op records the final operation that combined them ('+'). Python translates a * b + c under the hood into (a.__mul__(b)).__add__(c)
+- Day 3: add f and L = d * f, then work out every gradient by hand with the chain rule.
 
 ## Day 3 (done Mon Dec 21)
