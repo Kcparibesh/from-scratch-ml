@@ -31,7 +31,7 @@
 **Built**
 - Estimated the derivative of f(x) = 3x^2 - 4x + 5 numerically (h = 0.000001) at x = 3, 2/3 and -3.
 - Found the slopes of d = a*b + c by nudging a, b and c one at a time while holding the others still.
-- Started micrograd/value.py: the Value class with data, __repr__, + and *. Got a head start on Day 3 by adding _prev and _op.
+- Started micrograd/value.py: the Value class with data, `__repr__`, + and *. Got a head start on Day 3 by adding _prev and _op.
 
 **Broke**
 - I thought nudging a, b and c was supposed to push d toward zero right away, and I didn't get why d._prev showed only two items instead of all three inputs. Realized we're only measuring sensitivity for now.
@@ -39,7 +39,7 @@
 
 **Learned**
 - _prev holds the two Values that were combined to make this one (e.g. -6.0 and 10.0), and _op is the operation that combined them ('+').
-- Python turns a * b + c into (a.__mul__(b)).__add__(c) under the hood.
+- Python turns `a * b + c` into `(a.__mul__(b)).__add__(c)` under the hood.
 
 **Tomorrow's first task**
 - Day 3: add f and L = d * f, then work out every gradient by hand with the chain rule.
