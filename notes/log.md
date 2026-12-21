@@ -25,3 +25,19 @@
 - Day 2: find the slope of f(x) = 3x^2 - 4x + 5 in Python.
 
 
+
+## Day 2 (done Mon Dec 21)
+
+**Built**
+- Estimated the derivative of \(f(x) = 3x^2 - 4x + 5\) numerically (\(h = 0.000001\)) at \(x = 3\), \(2/3\), and \(-3\) in Python. Computed partial derivatives for \(d = a \cdot b + c\) by nudging \(a\), \(b\), and \(c\) one at a time while holding the others constant. Started micrograd/value.py: built the Value class supporting .data, __repr__, + (__add__), and * (__mul__), plus got a head start on Day 3 by adding _prev and _op.- 
+
+**Broke**
+- i was stuck if nudging \(a\), \(b\), and \(c\) was meant to push \(d\) toward zero right away, and why d._prev only showed two items instead of all three inputs. realized we are only measuring sensitivity right now
+
+**Learned**
+- _prev tracks the immediate parent nodes of an expression (e.g., {-6.0, 10.0}), and _op records the final operation that combined them ('+'). Python translates a * b + c under the hood into (a.__mul__(b)).__add__(c)
+
+**Tomorrow's first task**
+- _prev tracks the immediate parent nodes of an expression (e.g., {-6.0, 10.0}), and _op records the final operation that combined them ('+'). Python translates a * b + c under the hood into (a.__mul__(b)).__add__(c)
+
+## Day 3 (done Mon Dec 21)
