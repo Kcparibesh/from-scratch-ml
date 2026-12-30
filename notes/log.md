@@ -44,4 +44,25 @@
 **Tomorrow's first task**
 - Day 3: add f and L = d * f, then work out every gradient by hand with the chain rule.
 
-## Day 3 (done Mon Dec 21)
+## Day 3 
+
+**Built**
+- Built L = (a*b + c) * f and worked out all 7 gradients by hand with the chain rule.
+- Wrote check(), which nudges one value by h = 0.001 and measures how much L changes. Every nudge matched my paper answers.
+- Did a third expression on my own, L = (a + b) * c: gradients on paper first, then checked all 5 with check2().
+- Added self.grad = 0.0 to the Value class and stored my hand gradients in .grad.
+
+**Broke**
+- Nudging e gave me 0. I had put e.data += h above e = a*b, so Python made a fresh e and erased the nudge. Fix: nudge after the value is created and before the next line uses it.
+- Setting L.grad after calling check() didn't work.
+- Wrote a += h instead of a.data += h. The nudge goes on the number, not the whole Value.
+
+**Learned**
+- child grad = parent grad × local slope. The parent is the box directly above, not always L.
+- + passes the gradient straight through (local slope 1). * multiplies it by the other input.
+- Values are calculated up the tree, gradients come back down.
+- Nudging needs a full rerun for every value, so it's too slow for a big network. That's why backprop exists.
+
+**Tomorrow's first task**
+- Day 4: write _backward for + and *, so the code fills in the gradients instead of me.
+
